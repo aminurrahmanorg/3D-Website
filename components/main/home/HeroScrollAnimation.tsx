@@ -54,10 +54,10 @@ function getPlateState(
         : () =>
             stage.clientHeight *
             (slot === "side" ? 0.07 : 0.12),
-    z: slot === "center" ? 80 : slot === "side" ? -110 : -420,
+    z: slot === "center" ? 105 : slot === "side" ? -110 : -420,
     rotationX:
       slot === "center"
-        ? 8 + bounded(settings.tilt, 0, 30, 8) * 0.25
+        ? 12 + bounded(settings.tilt, 0, 30, 8) * 0.25
         : slot === "side"
           ? 7
           : 12,

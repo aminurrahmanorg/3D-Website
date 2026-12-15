@@ -39,13 +39,18 @@ export function DishStorySection({
   const accentColor = settingString(settings, "accent_color", "#edbd72");
   const ctaText = settingString(settings, "cta_text");
   const ctaLink = settingString(settings, "cta_link", "/menu");
+  const watermarkTitle = settingString(
+    settings,
+    "watermark_text",
+    section.title,
+  );
   const imageOnRight = settingString(settings, "image_side") === "right";
 
   return (
     <section
       data-dish-story
       aria-label={section.title}
-      className="relative isolate min-h-[100svh] overflow-hidden py-12 sm:py-16 lg:py-0"
+      className="relative isolate min-h-[92svh] overflow-hidden py-10 sm:py-12 lg:py-0"
       style={{ background, color: textColor }}
     >
       <div
@@ -71,10 +76,10 @@ export function DishStorySection({
         data-story-watermark
         className="pointer-events-none absolute inset-0 z-[1] flex items-center justify-center overflow-hidden px-3 text-center text-[clamp(5rem,19vw,17rem)] font-bold uppercase leading-[0.78] tracking-[-0.09em] opacity-[0.12]"
       >
-        {section.title}
+        {watermarkTitle}
       </div>
 
-      <div className="relative z-[2] mx-auto grid min-h-[80svh] max-w-[1440px] items-center gap-6 px-6 sm:px-10 lg:min-h-[100svh] lg:grid-cols-2 lg:gap-10 lg:px-16">
+      <div className="relative z-[2] mx-auto grid min-h-[80svh] max-w-[1440px] items-center gap-6 px-6 sm:px-10 lg:min-h-[92svh] lg:grid-cols-2 lg:gap-10 lg:px-16">
         <div
           data-story-visual
           style={{ perspective: "1200px", transformStyle: "preserve-3d" }}

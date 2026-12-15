@@ -5,6 +5,7 @@ import type { SliderSlide } from "@/hooks/useShopData";
 import { DishStorySection } from "@/components/main/home/DishStorySection";
 import { HeroSection } from "@/components/main/home/HeroSection";
 import { RevealSection } from "@/components/main/home/RevealSection";
+import { TableExperienceSection } from "@/components/main/home/TableExperienceSection";
 
 export function DefaultHomepage({
   sections,
@@ -19,6 +20,12 @@ export function DefaultHomepage({
         section.enabled && section.section_type === "featured_dish_story",
     )
     .sort((a, b) => a.sort_order - b.sort_order);
+  const tableScenes = sections
+    .filter(
+      (section) =>
+        section.enabled && section.section_type === "featured_table_scene",
+    )
+    .sort((a, b) => a.sort_order - b.sort_order);
 
   return (
     <>
@@ -30,6 +37,9 @@ export function DefaultHomepage({
         >
           <DishStorySection section={section} />
         </RevealSection>
+      ))}
+      {tableScenes.map((section) => (
+        <TableExperienceSection key={section.id} section={section} />
       ))}
     </>
   );

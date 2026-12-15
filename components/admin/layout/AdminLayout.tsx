@@ -53,7 +53,7 @@ export function AdminLayout({ children }: Props) {
   }
 
   if (isLoading) {
-    return <EntryLoader target="dashboard" keepUntilUnmount />;
+    return <EntryLoader />;
   }
 
   if (!user) {

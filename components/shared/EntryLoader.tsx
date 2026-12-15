@@ -1,74 +1,24 @@
 "use client";
 
 import { Coffee } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
 
-type EntryLoaderTarget = "home" | "dashboard";
-
-const SESSION_KEYS: Record<EntryLoaderTarget, string> = {
-  home: "home-entry-loader-shown",
-  dashboard: "dashboard-entry-loader-shown",
-};
-
-export function EntryLoader({
-  target,
-  keepUntilUnmount = false,
-}: {
-  target: EntryLoaderTarget;
-  keepUntilUnmount?: boolean;
-}) {
-  const [visible, setVisible] = useState(true);
-  const [isExiting, setIsExiting] = useState(false);
-  const hasCheckedSession = useRef(false);
-
+export function EntryLoader() {
   useEffect(() => {
-    if (!keepUntilUnmount && !hasCheckedSession.current) {
-      hasCheckedSession.current = true;
-
-      try {
-        if (window.sessionStorage.getItem(SESSION_KEYS[target])) {
-          const hideTimer = window.setTimeout(() => setVisible(false), 0);
-          return () => window.clearTimeout(hideTimer);
-        }
-        window.sessionStorage.setItem(SESSION_KEYS[target], "true");
-      } catch (error) {
-        console.warn("Could not access session storage for the home loader:", error);
-      }
-    }
-
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
-    if (keepUntilUnmount) {
-      return () => {
-        document.body.style.overflow = previousOverflow;
-      };
-    }
-
-    const exitTimer = window.setTimeout(() => setIsExiting(true), 1100);
-    const hideTimer = window.setTimeout(() => setVisible(false), 1550);
-
     return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(hideTimer);
       document.body.style.overflow = previousOverflow;
     };
-  }, [keepUntilUnmount, target]);
-
-  if (!visible) return null;
+  }, []);
 
   return (
     <div
       role="status"
       aria-live="polite"
-      aria-label={
-        target === "dashboard"
-          ? "Loading the dashboard"
-          : "Loading the home page"
-      }
-      className={`fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-brand-forest-deep text-white transition-opacity duration-500 motion-reduce:transition-none ${
-        isExiting ? "pointer-events-none opacity-0" : "opacity-100"
-      }`}
+      aria-label="Loading the dashboard"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-brand-forest-deep text-white"
     >
       <div
         aria-hidden="true"
@@ -99,23 +49,19 @@ export function EntryLoader({
         </div>
 
         <p className="text-[10px] font-semibold uppercase tracking-[0.32em] text-brand-gold-light/75">
-          {target === "dashboard" ? "Welcome back" : "A warm welcome awaits"}
+          Welcome back
         </p>
         <h1 className="mt-3 font-serif text-2xl font-semibold tracking-wide text-white sm:text-3xl">
-          {target === "dashboard"
-            ? "Preparing your dashboard"
-            : "Brewing your experience"}
+          Preparing your dashboard
         </h1>
         <div
           aria-hidden="true"
           className="mt-7 h-[3px] w-40 overflow-hidden rounded-full bg-white/10"
         >
-          <div className="h-full w-[38%] rounded-full bg-brand-gold animate-[home-loader-progress_1.4s_ease-in-out_infinite] motion-reduce:animate-none" />
+          <div className="h-full w-[38%] rounded-full bg-brand-gold animate-[entry-loader-progress_1.4s_ease-in-out_infinite] motion-reduce:animate-none" />
         </div>
         <span className="sr-only">
-          {target === "dashboard"
-            ? "Please wait while the dashboard loads."
-            : "Please wait while the home page loads."}
+          Please wait while the dashboard loads.
         </span>
       </div>
     </div>

@@ -50,12 +50,18 @@ export function RevealSection({
         if (watermark) {
           timeline.fromTo(
             watermark,
-            { autoAlpha: 0, scale: 0.9, filter: "blur(10px)" },
+            {
+              autoAlpha: 0,
+              x: directionMultiplier * 150,
+              scale: 0.9,
+              filter: "blur(10px)",
+            },
             {
               autoAlpha: 0.12,
+              x: 0,
               scale: 1,
               filter: "blur(0px)",
-              duration: 0.7,
+              duration: 0.95,
               ease: "power2.out",
             },
             0,

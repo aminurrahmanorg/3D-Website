@@ -633,7 +633,7 @@
   }
 }
 
-@keyframes home-loader-progress {
+@keyframes entry-loader-progress {
   0% {
     transform: translateX(-120%);
   }

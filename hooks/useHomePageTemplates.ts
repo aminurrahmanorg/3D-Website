@@ -77,7 +77,10 @@ export function useUpdateSection() {
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["homepage-sections"] });
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (error: unknown) =>
+      toast.error(
+        error instanceof Error ? error.message : "Could not update section.",
+      ),
   });
 }
 
@@ -97,7 +100,7 @@ export function useCreateHomepageSection() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["homepage-sections"] });
-      toast.success("Dish story section added.");
+      toast.success("Homepage section added.");
     },
     onError: (error) => toast.error(`Could not add section: ${error.message}`),
   });
@@ -115,7 +118,7 @@ export function useDeleteHomepageSection() {
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["homepage-sections"] });
-      toast.success("Dish story removed.");
+      toast.success("Homepage section removed.");
     },
     onError: (error) =>
       toast.error(`Could not remove section: ${error.message}`),
@@ -140,6 +143,9 @@ export function useBulkUpdateSections() {
       qc.invalidateQueries({ queryKey: ["homepage-sections"] });
       toast.success("Dish stories updated!");
     },
-    onError: (e: any) => toast.error(e.message),
+    onError: (error: unknown) =>
+      toast.error(
+        error instanceof Error ? error.message : "Could not update sections.",
+      ),
   });
 }

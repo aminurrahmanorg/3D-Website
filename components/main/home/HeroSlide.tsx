@@ -191,7 +191,7 @@ export function HeroSlide({
         <div className="pointer-events-none absolute inset-x-0 top-[19%] z-[2] flex justify-center px-3 sm:top-[17%]">
           <h1
             data-hero-title
-            className="relative w-full max-w-[94vw] break-words px-2 text-center text-[clamp(3.75rem,14vw,13rem)] font-bold uppercase leading-[0.82] tracking-[-0.075em] text-[#fff3df] text-balance drop-shadow-[0_8px_36px_rgba(29,2,8,0.28)] sm:px-6"
+            className="relative w-full max-w-[94vw] break-words px-2 text-center text-[clamp(2.25rem,12vw,4.25rem)] font-bold uppercase leading-[0.86] tracking-[-0.075em] text-[#fff3df] text-balance drop-shadow-[0_8px_36px_rgba(29,2,8,0.28)] sm:px-6 sm:text-[clamp(3.75rem,10vw,8rem)] sm:leading-[0.82] lg:text-[clamp(6rem,14vw,13rem)]"
             style={textStyle}
           >
             {slide.heading}
@@ -209,12 +209,12 @@ export function HeroSlide({
       {foodImage && (
         <div
           data-hero-food={index}
-          className="hero-scroll-food absolute left-0 right-0 top-[3%] z-[4] mx-auto h-[76%] w-[68vw] max-w-[48rem] md:w-[46vw]"
+          className="hero-scroll-food absolute left-0 right-0 top-[3%] z-[4] mx-auto h-[76%] w-[76vw] max-w-[48rem] sm:w-[60vw] lg:w-[46vw]"
         >
           <div
             className="relative h-full w-full"
             style={{
-              transform: `rotateX(${plateTilt}deg)`,
+              transform: `rotateX(${plateTilt + 5}deg)`,
               transformOrigin: "50% 58%",
               transformStyle: "preserve-3d",
             }}
@@ -225,15 +225,15 @@ export function HeroSlide({
               fill
               loading={index === 0 ? "eager" : "lazy"}
               fetchPriority={index === 0 ? "high" : "low"}
-              sizes="(max-width: 640px) 76vw, (max-width: 1024px) 50vw, 46vw"
+              sizes="(max-width: 640px) 76vw, (max-width: 1024px) 60vw, 46vw"
               className="object-contain drop-shadow-[0_34px_60px_rgba(15,1,7,0.55)]"
             />
           </div>
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-0 z-[6] mx-auto w-full max-w-[1440px] px-6 sm:px-10 lg:px-16">
-        <div className="pointer-events-auto absolute bottom-[14%] left-6 max-w-[min(84%,19rem)] sm:bottom-[15%] sm:left-10 lg:left-16">
+      <div className="pointer-events-none absolute inset-0 z-[6] mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-16">
+        <div className="pointer-events-auto absolute bottom-[14%] left-4 max-w-[min(90%,21rem)] sm:bottom-[15%] sm:left-10 sm:max-w-[min(84%,22rem)] lg:left-16">
           {slide.subtitle && (
             <p
               data-hero-subtitle
@@ -246,7 +246,7 @@ export function HeroSlide({
           {slide.supporting_heading && (
             <h2
               data-hero-supporting-heading
-              className="line-clamp-2 max-w-[19rem] text-[clamp(1.55rem,2.7vw,2.45rem)] font-semibold leading-[1.04] tracking-[-0.045em] drop-shadow-[0_4px_20px_rgba(20,1,8,0.3)]"
+              className="line-clamp-2 max-w-[21rem] text-[clamp(1.55rem,2.7vw,2.45rem)] font-semibold leading-[1.04] tracking-[-0.045em] drop-shadow-[0_4px_20px_rgba(20,1,8,0.3)]"
               style={textStyle}
             >
               {slide.supporting_heading}
@@ -255,7 +255,7 @@ export function HeroSlide({
           {slide.text && (
             <p
               data-hero-description
-              className="mt-3 line-clamp-3 max-w-[19rem] text-xs leading-5 text-white/80 sm:mt-4 sm:text-sm sm:leading-6"
+              className="mt-3 line-clamp-3 max-w-[21rem] text-xs leading-5 text-white/80 sm:mt-4 sm:text-sm sm:leading-6"
               style={textStyle}
             >
               {slide.text}
@@ -263,7 +263,7 @@ export function HeroSlide({
           )}
 
           {(slide.cta_text || slide.secondary_cta_text) && (
-            <div data-hero-actions className="mt-5 flex flex-wrap gap-3 sm:mt-6">
+            <div data-hero-actions className="mt-5 flex flex-wrap gap-2 sm:mt-6 sm:gap-3">
               {slide.cta_text && slide.cta_link && (
                 <Link
                   href={slide.cta_link}

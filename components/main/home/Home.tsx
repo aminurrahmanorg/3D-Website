@@ -19,7 +19,10 @@ const getCachedHomepageData = unstable_cache(
       .from("homepage_sections")
       .select("*")
       .eq("enabled", true)
-      .eq("section_type", "featured_dish_story");
+      .in("section_type", [
+        "featured_dish_story",
+        "featured_table_scene",
+      ]);
 
     if (activeTemplate?.id) {
       sectionsQuery = sectionsQuery.eq("template_id", activeTemplate.id);

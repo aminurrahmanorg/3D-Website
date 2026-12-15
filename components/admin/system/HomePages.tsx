@@ -19,6 +19,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Switch } from "@/components/ui/switch";
+import Image from "next/image";
 import {
   useActiveTemplate,
   type HomepageSection,
@@ -61,6 +62,13 @@ function getStoryImages(section: HomepageSection) {
     : [];
 }
 
+function getTableProducts(section: HomepageSection) {
+  const products = section.settings_json?.table_products;
+  return Array.isArray(products)
+    ? products.filter((image): image is string => typeof image === "string")
+    : [];
+}
+
 function getColorPickerValue(value: string, fallback: string) {
   return value.match(/#[\da-f]{6}\b|#[\da-f]{3}\b/i)?.[0] ?? fallback;
 }
@@ -72,6 +80,9 @@ export default function AdminHomepage() {
     useTemplateSections(activeTemplate?.id);
   const sections = templateSections.filter(
     (section) => section.section_type === "featured_dish_story",
+  );
+  const tableScene = templateSections.find(
+    (section) => section.section_type === "featured_table_scene",
   );
   const heroSortOrder =
     templateSections.find((section) => section.section_type === "hero_slider")
@@ -86,6 +97,12 @@ export default function AdminHomepage() {
     Record<string, Partial<HomepageSection>>
   >({});
   const [deleteSectionId, setDeleteSectionId] = useState<string | null>(null);
+  const [tableSceneEdits, setTableSceneEdits] = useState<
+    Partial<HomepageSection>
+  >({});
+  const localTableScene = tableScene
+    ? { ...tableScene, ...tableSceneEdits }
+    : null;
 
   const localStories = useMemo(() => {
     const orderedStories = [
@@ -151,6 +168,103 @@ export default function AdminHomepage() {
     }));
   };
 
+  const updateTableScene = (updates: Partial<HomepageSection>) => {
+    setTableSceneEdits((previous) => ({
+      ...previous,
+      ...updates,
+      ...(updates.settings_json
+        ? {
+            settings_json: {
+              ...(previous.settings_json ??
+                localTableScene?.settings_json ??
+                {}),
+              ...updates.settings_json,
+            },
+          }
+        : {}),
+    }));
+  };
+
+  const moveTableProduct = (index: number, direction: "up" | "down") => {
+    if (!localTableScene) return;
+    const products = getTableProducts(localTableScene);
+    const targetIndex = direction === "up" ? index - 1 : index + 1;
+    if (targetIndex < 0 || targetIndex >= products.length) return;
+    [products[index], products[targetIndex]] = [
+      products[targetIndex],
+      products[index],
+    ];
+    updateTableScene({ settings_json: { table_products: products } });
+  };
+
+  const addTableScene = async () => {
+    if (!activeTemplate) {
+      toast.error("There is no active homepage template.");
+      return;
+    }
+    if (tableScene) return;
+
+    try {
+      await createSection.mutateAsync({
+        template_id: activeTemplate.id,
+        section_type: "featured_table_scene",
+        title: "Every Bite",
+        subtitle: "A taste worth gathering for",
+        enabled: false,
+        sort_order:
+          Math.max(
+            heroSortOrder,
+            ...templateSections.map((section) => section.sort_order),
+          ) + 1,
+        layout_style: "table",
+        product_source: null,
+        product_source_value: null,
+        settings_json: { table_products: [] },
+      });
+    } catch {
+      return;
+    }
+  };
+
+  const handleSaveTableScene = async () => {
+    if (!localTableScene) return;
+    const products = getTableProducts(localTableScene);
+    if (!localTableScene.title.trim()) {
+      toast.error("Add a title for the table experience.");
+      return;
+    }
+    if (localTableScene.enabled && products.length === 0) {
+      toast.error("Upload at least one transparent dish image before enabling.");
+      return;
+    }
+    if (products.some((image) => !hasSupportedHeroImageFormat(image))) {
+      toast.error("Use transparent PNG or WebP images for the table dishes.");
+      return;
+    }
+
+    try {
+      await updateSection.mutateAsync({
+        id: localTableScene.id,
+        title: localTableScene.title,
+        subtitle: localTableScene.subtitle,
+        enabled: localTableScene.enabled,
+        sort_order:
+          Math.max(
+            heroSortOrder,
+            ...sections.map((section) => section.sort_order),
+          ) + 1,
+        settings_json: {
+          ...(localTableScene.settings_json ?? {}),
+          table_products: products,
+        },
+      });
+      setTableSceneEdits({});
+      toast.success("Table experience saved.");
+    } catch {
+      return;
+    }
+  };
+
   const addDishStory = () => {
     if (!activeTemplate) {
       toast.error("There is no active homepage template.");
@@ -186,9 +300,10 @@ export default function AdminHomepage() {
     });
   };
 
-  const handleDeleteStory = () => {
+  const handleDeleteSection = () => {
     if (!deleteSectionId) return;
     deleteSection.mutate(deleteSectionId);
+    if (deleteSectionId === tableScene?.id) setTableSceneEdits({});
     setDeleteSectionId(null);
   };
 
@@ -262,7 +377,7 @@ export default function AdminHomepage() {
     return (
       <Card>
         <CardHeader>
-          <CardTitle>Sushi Dish Stories</CardTitle>
+          <CardTitle>Homepage Stories &amp; Table Scene</CardTitle>
         </CardHeader>
         <CardContent className="text-sm text-muted-foreground">
           No active homepage template is configured.
@@ -274,9 +389,10 @@ export default function AdminHomepage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold">Sushi Dish Stories</h1>
+        <h1 className="text-2xl font-bold">Homepage Stories &amp; Table Scene</h1>
         <p className="mt-1 text-muted-foreground">
-          Add and arrange the story sections shown below the hero.
+          Manage the hero-following dish stories and the scroll-driven table
+          scene near the footer.
         </p>
       </div>
 
@@ -401,6 +517,23 @@ export default function AdminHomepage() {
                               )
                             }
                             placeholder="Eyebrow label"
+                            className="h-8 text-sm"
+                          />
+                          <Input
+                            value={getStorySetting(
+                              section,
+                              "watermark_text",
+                              section.title,
+                            )}
+                            onChange={(e) =>
+                              updateStorySetting(
+                                section.id,
+                                "watermark_text",
+                                e.target.value,
+                              )
+                            }
+                            placeholder="Background watermark title"
+                            aria-label={`Watermark title for ${section.title}`}
                             className="h-8 text-sm"
                           />
                         </div>
@@ -621,6 +754,163 @@ export default function AdminHomepage() {
           )}
         </CardContent>
       </Card>
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+          <div>
+            <CardTitle className="text-lg">Scroll Table Experience</CardTitle>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Add a title and transparent dish images. They will arrive around
+              the table one at a time as visitors scroll.
+            </p>
+          </div>
+          <div className="flex items-center gap-2">
+            {localTableScene && (
+              <>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-label="Remove scroll table experience"
+                  onClick={() => setDeleteSectionId(localTableScene.id)}
+                  className="text-destructive"
+                >
+                  <Trash2 className="h-4 w-4" />
+                </Button>
+                <Switch
+                  checked={localTableScene.enabled}
+                  onCheckedChange={(enabled) => updateTableScene({ enabled })}
+                  aria-label="Show scroll table experience"
+                />
+              </>
+            )}
+            {localTableScene ? (
+              <Button
+                onClick={handleSaveTableScene}
+                disabled={updateSection.isPending}
+                size="sm"
+                className="gap-2"
+              >
+                <Save className="h-4 w-4" />
+                {updateSection.isPending ? "Saving..." : "Save Table"}
+              </Button>
+            ) : (
+              <Button
+                onClick={addTableScene}
+                disabled={sectionsLoading || createSection.isPending}
+                size="sm"
+                variant="outline"
+                className="gap-2"
+              >
+                <Plus className="h-4 w-4" />
+                Add Table Scene
+              </Button>
+            )}
+          </div>
+        </CardHeader>
+        {localTableScene && (
+          <CardContent className="space-y-5">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <div className="space-y-1">
+                <label
+                  htmlFor="table-scene-title"
+                  className="text-xs font-semibold"
+                >
+                  Main title
+                </label>
+                <Input
+                  id="table-scene-title"
+                  value={localTableScene.title}
+                  onChange={(event) =>
+                    updateTableScene({ title: event.target.value })
+                  }
+                  placeholder="Every Bite"
+                />
+              </div>
+              <div className="space-y-1">
+                <label
+                  htmlFor="table-scene-subtitle"
+                  className="text-xs font-semibold"
+                >
+                  Small heading
+                </label>
+                <Input
+                  id="table-scene-subtitle"
+                  value={localTableScene.subtitle ?? ""}
+                  onChange={(event) =>
+                    updateTableScene({ subtitle: event.target.value })
+                  }
+                  placeholder="A taste worth gathering for"
+                />
+              </div>
+            </div>
+
+            <div className="space-y-3 rounded-lg border p-4">
+              <div>
+                <p className="text-sm font-semibold">Table dishes</p>
+                <p className="text-xs text-muted-foreground">
+                  Upload transparent PNG or WebP cutouts. Their order controls
+                  the scroll sequence.
+                </p>
+              </div>
+              <MultiImageUpload
+                values={getTableProducts(localTableScene)}
+                onChange={(images) =>
+                  updateTableScene({
+                    settings_json: { table_products: images },
+                  })
+                }
+                folder="homepage/table-experience"
+                maxImages={8}
+                transparentOnly
+              />
+              {getTableProducts(localTableScene).length > 1 && (
+                <div className="space-y-2 border-t pt-3">
+                  {getTableProducts(localTableScene).map((image, index) => (
+                    <div
+                      key={`${image}-${index}`}
+                      className="flex items-center gap-3 rounded-md border p-2"
+                    >
+                      <Image
+                        src={image}
+                        alt=""
+                        width={48}
+                        height={48}
+                        className="h-12 w-12 rounded bg-muted object-contain"
+                      />
+                      <span className="flex-1 text-sm">
+                        Scroll dish {index + 1}
+                      </span>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Move dish ${index + 1} up`}
+                        disabled={index === 0}
+                        onClick={() => moveTableProduct(index, "up")}
+                      >
+                        <ChevronUp className="h-4 w-4" />
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label={`Move dish ${index + 1} down`}
+                        disabled={
+                          index ===
+                          getTableProducts(localTableScene).length - 1
+                        }
+                        onClick={() => moveTableProduct(index, "down")}
+                      >
+                        <ChevronDown className="h-4 w-4" />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+          </CardContent>
+        )}
+      </Card>
       <AlertDialog
         open={Boolean(deleteSectionId)}
         onOpenChange={(open) => {
@@ -629,18 +919,18 @@ export default function AdminHomepage() {
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Remove this dish story?</AlertDialogTitle>
+            <AlertDialogTitle>Remove this homepage section?</AlertDialogTitle>
             <AlertDialogDescription>
-              This removes this sushi dish story from the homepage.
+              This removes the selected section and its homepage settings.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
-              onClick={handleDeleteStory}
+              onClick={handleDeleteSection}
               className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
             >
-              Remove story
+              Remove section
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
