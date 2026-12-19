@@ -240,7 +240,7 @@ export function CoffeeProductsSection() {
                     aria-label={`${t("coffee.products.viewDetails")} ${productName}`}
                     onClick={() => setSelectedProduct(product)}
                     style={{ transitionDelay: `${Math.min(index, 7) * 50}ms` }}
-                    className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-brand-forest/8 bg-white text-left shadow-[0_8px_24px_rgba(16,44,36,0.05)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(16,44,36,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 ${
+                    className={`group flex h-full cursor-pointer flex-col overflow-hidden rounded-3xl border border-brand-forest/8 bg-white text-left shadow-[0_8px_24px_rgba(43,7,16,0.05)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_40px_rgba(43,7,16,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 ${
                       cardsVisible
                         ? "translate-y-0 opacity-100"
                         : "translate-y-6 opacity-0"

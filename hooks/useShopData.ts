@@ -53,6 +53,7 @@ export interface SliderSlide {
   id: string;
   image: string;
   food_image: string | null;
+  product_id: string | null;
   floating_images: string[];
   heading: string;
   subtitle: string;
@@ -102,6 +103,8 @@ function normalizeSliderSlide(
     subtitle: slide.subtitle || "",
     food_image:
       typeof slide.food_image === "string" ? slide.food_image : null,
+    product_id:
+      typeof slide.product_id === "string" ? slide.product_id : null,
     floating_images: floatingImages,
     secondary_cta_text: slide.secondary_cta_text || "",
     secondary_cta_link: slide.secondary_cta_link || "",

@@ -202,6 +202,7 @@ export function HeroSlide({
       {floatingImages.length > 0 && (
         <HeroFloatingElements
           images={floatingImages}
+          animate
           requireTransparency
         />
       )}
@@ -209,7 +210,7 @@ export function HeroSlide({
       {foodImage && (
         <div
           data-hero-food={index}
-          className="hero-scroll-food absolute left-0 right-0 top-[3%] z-[4] mx-auto h-[76%] w-[76vw] max-w-[48rem] sm:w-[60vw] lg:w-[46vw]"
+          className="hero-scroll-food absolute left-0 right-0 top-[5%] z-[4] mx-auto h-[76%] w-[76vw] max-w-[48rem] sm:w-[60vw] lg:w-[46vw]"
         >
           <div
             className="relative h-full w-full"
@@ -233,7 +234,7 @@ export function HeroSlide({
       )}
 
       <div className="pointer-events-none absolute inset-0 z-[6] mx-auto w-full max-w-[1440px] px-4 sm:px-10 lg:px-16">
-        <div className="pointer-events-auto absolute bottom-[14%] left-4 max-w-[min(90%,21rem)] sm:bottom-[15%] sm:left-10 sm:max-w-[min(84%,22rem)] lg:left-16">
+        <div className="pointer-events-auto absolute bottom-[11%] left-4 max-w-[min(90%,21rem)] sm:bottom-[12%] sm:left-10 sm:max-w-[min(84%,22rem)] lg:left-16">
           {slide.subtitle && (
             <p
               data-hero-subtitle
@@ -284,15 +285,6 @@ export function HeroSlide({
             </div>
           )}
         </div>
-      </div>
-
-      <div
-        data-hero-scroll-indicator
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-5 left-1/2 z-[6] hidden -translate-x-1/2 flex-col items-center gap-1 text-[9px] font-medium uppercase tracking-[0.28em] text-white/65 sm:flex"
-      >
-        <span>Scroll to explore</span>
-        <ArrowDown className="h-3.5 w-3.5" />
       </div>
     </article>
   );

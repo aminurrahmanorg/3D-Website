@@ -1,7 +1,8 @@
 "use client";
 
 import { useQueryClient } from "@tanstack/react-query";
-import { useEffect } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useEffect, useRef } from "react";
 import { createClient } from "@/utils/supabase/client";
 
 const TABLE_QUERY_KEYS: Record<string, readonly (readonly unknown[])[]> = {
@@ -11,6 +12,7 @@ const TABLE_QUERY_KEYS: Record<string, readonly (readonly unknown[])[]> = {
     ["filtered_products"],
     ["product"],
     ["category_product_counts"],
+    ["menu_products"],
   ],
   categories: [
     ["categories"],
@@ -18,6 +20,7 @@ const TABLE_QUERY_KEYS: Record<string, readonly (readonly unknown[])[]> = {
     ["category_product_counts"],
     ["products"],
     ["filtered_products"],
+    ["menu_products"],
   ],
   slider_slides: [["slider_slides"]],
   reviews: [["reviews"], ["all_reviews"], ["product_reviews"]],
@@ -31,6 +34,20 @@ const supabase = createClient();
 
 export function RealtimeDataSync() {
   const queryClient = useQueryClient();
+  const pathname = usePathname();
+  const router = useRouter();
+  const pathnameRef = useRef(pathname);
+  const homepageRefreshTimer = useRef<ReturnType<typeof setTimeout> | null>(
+    null,
+  );
+
+  useEffect(() => {
+    pathnameRef.current = pathname;
+    if (pathname !== "/" && homepageRefreshTimer.current) {
+      clearTimeout(homepageRefreshTimer.current);
+      homepageRefreshTimer.current = null;
+    }
+  }, [pathname]);
 
   useEffect(() => {
     const channel = supabase.channel("store-data-realtime-sync");
@@ -43,6 +60,21 @@ export function RealtimeDataSync() {
           queryKeys.forEach((queryKey) => {
             void queryClient.invalidateQueries({ queryKey: [...queryKey] });
           });
+
+          if (
+            pathnameRef.current === "/" &&
+            ["homepage_sections", "homepage_templates", "slider_slides"].includes(
+              table,
+            )
+          ) {
+            if (homepageRefreshTimer.current) {
+              clearTimeout(homepageRefreshTimer.current);
+            }
+            homepageRefreshTimer.current = setTimeout(() => {
+              homepageRefreshTimer.current = null;
+              if (pathnameRef.current === "/") router.refresh();
+            }, 180);
+          }
         },
       );
     });
@@ -54,9 +86,13 @@ export function RealtimeDataSync() {
     });
 
     return () => {
+      if (homepageRefreshTimer.current) {
+        clearTimeout(homepageRefreshTimer.current);
+        homepageRefreshTimer.current = null;
+      }
       void supabase.removeChannel(channel);
     };
-  }, [queryClient]);
+  }, [queryClient, router]);
 
   return null;
 }

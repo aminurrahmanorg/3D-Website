@@ -70,6 +70,8 @@ export function BookingGallerySection() {
 
   const safeIndex = total > 0 ? activeIndex % total : 0;
 
+  if (total === 0) return null;
+
   return (
     <section id="gallery" className="relative mt-0 w-full overflow-hidden bg-brand-cream pt-8 pb-16 md:mt-0 md:pt-12 md:pb-20">
       <div
@@ -123,7 +125,7 @@ export function BookingGallerySection() {
         {total > 0 && (
           <div
             aria-label={t("coffee.gallery.ariaLabel")}
-            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-brand-forest-deep p-4 shadow-[0_28px_70px_rgba(8,27,23,0.2)] sm:p-6 md:p-8"
+            className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-brand-forest-deep p-4 shadow-[0_28px_70px_rgba(27,5,11,0.22)] sm:p-6 md:p-8"
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
           >

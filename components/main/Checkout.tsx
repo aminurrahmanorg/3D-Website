@@ -416,7 +416,7 @@ export default function CheckoutPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             {/* Left Column: Booking & Guest Details */}
             <div className="lg:col-span-7 space-y-6">
-              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(16,44,36,0.04)] space-y-4">
+              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(43,7,16,0.04)] space-y-4">
                 <div>
                   <h2 className="text-xl font-semibold text-brand-forest">
                     {t("checkout.serviceModeTitle")}
@@ -462,7 +462,7 @@ export default function CheckoutPage() {
 
               {/* Step 1: Table Booking Time & Guests */}
               {serviceMode === "dine-in" && (
-                <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(16,44,36,0.04)] space-y-6">
+                <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(43,7,16,0.04)] space-y-6">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-brand-cream text-brand-forest flex items-center justify-center">
                     <Clock className="h-5 w-5" />
@@ -564,7 +564,7 @@ export default function CheckoutPage() {
               )}
 
               {/* Step 2: Guest Contact & Table / Delivery Preference */}
-              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(16,44,36,0.04)] space-y-5">
+              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(43,7,16,0.04)] space-y-5">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-brand-cream text-brand-forest flex items-center justify-center">
                     <User className="h-5 w-5" />
@@ -685,7 +685,7 @@ export default function CheckoutPage() {
               {items.length > 0 &&
                 !isLoadingPayments &&
                 paymentMethods.length > 0 && (
-                <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(16,44,36,0.04)] space-y-5">
+                <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-8 shadow-[0_8px_28px_rgba(43,7,16,0.04)] space-y-5">
                   <div className="flex items-center gap-3">
                     <div className="w-10 h-10 rounded-xl bg-brand-cream text-brand-forest flex items-center justify-center">
                       <CreditCard className="h-5 w-5" />
@@ -785,7 +785,7 @@ export default function CheckoutPage() {
 
             {/* Right Column: Coffee Order Summary */}
             <div className="lg:col-span-5 lg:sticky lg:top-28">
-              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-7 shadow-[0_12px_36px_rgba(16,44,36,0.06)] space-y-5">
+              <div className="bg-white rounded-3xl border border-brand-forest/10 p-6 sm:p-7 shadow-[0_12px_36px_rgba(43,7,16,0.06)] space-y-5">
                 <div className="flex items-center justify-between pb-3 border-b border-brand-forest/10">
                   <h2 className="text-xl font-semibold text-brand-forest">
                     {t("checkout.yourCoffeeOrder")}

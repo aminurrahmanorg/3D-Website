@@ -87,8 +87,25 @@ export function DishStorySection({
             imageOnRight ? "lg:order-2" : "lg:order-1"
           }`}
         >
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 z-[1] grid place-items-center"
+          >
+            <div
+              data-story-glow
+              className="h-[66%] w-[82%] rounded-full opacity-50 blur-[32px]"
+              style={{
+                background:
+                  "radial-gradient(ellipse at center, rgba(237,189,114,0.3) 0%, rgba(237,189,114,0.12) 42%, rgba(237,189,114,0) 74%)",
+              }}
+            />
+          </div>
           {floatingImages.length > 0 && (
-            <HeroFloatingElements images={floatingImages} animate />
+            <HeroFloatingElements
+              images={floatingImages}
+              animate
+              layout="story"
+            />
           )}
           <div className="relative z-[3] h-[42vh] w-full sm:h-[56vh] lg:h-[68vh]">
             <Image

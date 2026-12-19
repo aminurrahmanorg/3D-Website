@@ -62,7 +62,7 @@ export function PromoBanners({ settings }: PromoBannersProps) {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-teal-950 to-stone-950" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#22040c] via-[#5b0d1b] to-[#1b050b]" />
                 )}
               </Link>
             ) : (
@@ -77,7 +77,7 @@ export function PromoBanners({ settings }: PromoBannersProps) {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-emerald-950 via-teal-950 to-stone-950" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#22040c] via-[#5b0d1b] to-[#1b050b]" />
                 )}
 
                 {/* Dark Vignette Overlay for Crisp Readability */}
@@ -147,7 +147,7 @@ export function PromoBanners({ settings }: PromoBannersProps) {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-stone-950 via-purple-950 to-zinc-950" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#1b050b] via-[#390912] to-[#2b0710]" />
                 )}
               </Link>
             ) : (
@@ -162,7 +162,7 @@ export function PromoBanners({ settings }: PromoBannersProps) {
                     sizes="(max-width: 768px) 100vw, 50vw"
                   />
                 ) : (
-                  <div className="absolute inset-0 bg-gradient-to-br from-stone-950 via-purple-950 to-zinc-950" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-[#1b050b] via-[#390912] to-[#2b0710]" />
                 )}
 
                 {/* Dark Vignette Overlay for Crisp Readability */}
@@ -170,14 +170,14 @@ export function PromoBanners({ settings }: PromoBannersProps) {
 
                 {/* Glowing Backdrop Accents */}
                 {!b2_image && (
-                  <div className="absolute -top-12 -right-12 w-64 h-64 bg-purple-500/20 rounded-full blur-[70px] group-hover:scale-125 group-hover:bg-purple-500/30 transition-all duration-700 pointer-events-none" />
+                  <div className="absolute -top-12 -right-12 w-64 h-64 bg-brand-gold/20 rounded-full blur-[70px] group-hover:scale-125 group-hover:bg-brand-gold/30 transition-all duration-700 pointer-events-none" />
                 )}
 
                 {/* Content Layer */}
                 <div className="relative z-20 p-6 md:p-8 flex flex-col justify-between h-full space-y-4">
                   <div className="space-y-2 max-w-[85%] sm:max-w-[72%]">
                     {b2_badge && (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-purple-500/20 border border-purple-500/40 px-2.5 py-0.5 text-[10px] font-bold text-purple-300 tracking-wider uppercase backdrop-blur-md">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-brand-gold/20 border border-brand-gold/40 px-2.5 py-0.5 text-[10px] font-bold text-brand-gold-light tracking-wider uppercase backdrop-blur-md">
                         <Sparkles className="h-3 w-3" />
                         <span>{b2_badge}</span>
                       </span>
@@ -204,7 +204,7 @@ export function PromoBanners({ settings }: PromoBannersProps) {
                     )}
                     <Link
                       href={b2_link}
-                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-white bg-purple-600 hover:bg-purple-500 px-4 py-2.5 rounded-xl transition-all shadow-md group/btn cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-extrabold text-brand-forest bg-brand-gold hover:bg-brand-gold-light px-4 py-2.5 rounded-xl transition-all shadow-md group/btn cursor-pointer"
                     >
                       <span>Explore Now</span>
                       <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover/btn:translate-x-1" />

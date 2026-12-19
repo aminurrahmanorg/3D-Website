@@ -91,7 +91,7 @@ export function CustomerReviews() {
                 key={review.id}
                 className="basis-full pl-3 sm:basis-1/2 sm:pl-4 xl:basis-1/3"
               >
-                <article className="flex h-full min-h-52 flex-col rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_8px_24px_rgba(16,44,36,0.05)] transition-shadow duration-300 hover:shadow-[0_16px_34px_rgba(16,44,36,0.1)] sm:p-6">
+                <article className="flex h-full min-h-52 flex-col rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_8px_24px_rgba(43,7,16,0.05)] transition-shadow duration-300 hover:shadow-[0_16px_34px_rgba(43,7,16,0.1)] sm:p-6">
                   <div className="mb-5 flex items-start justify-between">
                     <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-forest text-brand-gold">
                       <Quote aria-hidden="true" className="h-5 w-5" />

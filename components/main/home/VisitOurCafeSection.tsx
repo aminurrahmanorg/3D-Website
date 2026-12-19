@@ -128,7 +128,7 @@ export function VisitOurCafeSection() {
           </div>
         </div>
 
-        <div className="relative overflow-hidden rounded-[2rem] border border-brand-forest/10 bg-white p-2.5 shadow-[0_24px_60px_rgba(16,44,36,0.12)] sm:p-3">
+        <div className="relative overflow-hidden rounded-[2rem] border border-brand-forest/10 bg-white p-2.5 shadow-[0_24px_60px_rgba(43,7,16,0.12)] sm:p-3">
           {mapSource ? (
             <iframe
               title={`${storeName} location map`}

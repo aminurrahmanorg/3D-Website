@@ -3,22 +3,63 @@
 import Image from "next/image";
 import { useState } from "react";
 
-const positions = [
-  { left: "14%", top: "20%", width: "clamp(4rem, 8vw, 7rem)" },
-  { left: "77%", top: "18%", width: "clamp(3.5rem, 6vw, 5.5rem)" },
-  { left: "77%", top: "66%", width: "clamp(3rem, 5vw, 4.5rem)" },
-  { left: "14%", top: "54%", width: "clamp(2.75rem, 5vw, 4rem)" },
-  { left: "54%", top: "12%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+const heroPositions = [
+  { left: "14%", top: "20%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "31%", top: "25%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "50%", top: "14%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "77%", top: "18%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "42%", top: "48%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "88%", top: "30%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "86%", top: "48%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "82%", top: "66%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "59%", top: "51%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "70%", top: "76%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "54%", top: "64%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "14%", top: "50%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "7%", top: "37%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "34%", top: "75%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "25%", top: "43%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "52%", top: "83%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "75%", top: "50%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "80%", top: "37%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "63%", top: "28%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
+  { left: "39%", top: "34%", width: "clamp(2.25rem, 3.5vw, 3.5rem)" },
+  { left: "54%", top: "68%", width: "clamp(2.5rem, 4vw, 3.75rem)" },
 ];
+const storyPositions = [
+  { left: "8%", top: "18%", width: "clamp(2.75rem, 5vw, 4.5rem)" },
+  { left: "43%", top: "29%", width: "clamp(2.25rem, 4vw, 3.5rem)" },
+  { left: "82%", top: "16%", width: "clamp(2.75rem, 5vw, 4.5rem)" },
+  { left: "88%", top: "44%", width: "clamp(2.5rem, 4.5vw, 4rem)" },
+  { left: "69%", top: "60%", width: "clamp(2.25rem, 4vw, 3.5rem)" },
+  { left: "65%", top: "88%", width: "clamp(2.5rem, 4.5vw, 4rem)" },
+  { left: "36%", top: "91%", width: "clamp(2.75rem, 5vw, 4.5rem)" },
+  { left: "10%", top: "78%", width: "clamp(2.5rem, 4.5vw, 4rem)" },
+  { left: "4%", top: "48%", width: "clamp(2.75rem, 5vw, 4.5rem)" },
+  { left: "20%", top: "8%", width: "clamp(2.5rem, 4.5vw, 4rem)" },
+  { left: "77%", top: "8%", width: "clamp(2.75rem, 5vw, 4.5rem)" },
+  { left: "31%", top: "64%", width: "clamp(2.25rem, 4vw, 3.5rem)" },
+  { left: "27%", top: "25%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "71%", top: "31%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "17%", top: "48%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "80%", top: "56%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "58%", top: "77%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "57%", top: "20%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "24%", top: "84%", width: "clamp(2rem, 3.5vw, 3rem)" },
+  { left: "53%", top: "49%", width: "clamp(2rem, 3.5vw, 3rem)" },
+];
+const entrySides = ["top", "right", "bottom", "left"] as const;
 
 export function HeroFloatingElements({
   images,
   animate = false,
   requireTransparency = false,
+  layout = "hero",
 }: {
   images: string[];
   animate?: boolean;
   requireTransparency?: boolean;
+  layout?: "hero" | "story";
 }) {
   const [opaqueImages, setOpaqueImages] = useState<Set<string>>(
     () => new Set(),
@@ -66,13 +107,20 @@ export function HeroFloatingElements({
   return (
     <div className="pointer-events-none absolute inset-0 z-[5]" aria-hidden="true">
       {images.map((image, index) => {
-        const position = positions[index % positions.length];
+        const layoutPositions =
+          layout === "story" ? storyPositions : heroPositions;
+        const position = layoutPositions[index % layoutPositions.length];
         const isOpaque = requireTransparency && opaqueImages.has(image);
 
         return (
           <div
             key={`${image}-${index}`}
             data-hero-float
+            data-entry-side={
+              layout === "story"
+                ? entrySides[index % entrySides.length]
+                : undefined
+            }
             data-parallax={1 + (index % 3) * 0.4}
             className="hero-scroll-float absolute aspect-square"
             style={{ ...position, display: isOpaque ? "none" : undefined }}

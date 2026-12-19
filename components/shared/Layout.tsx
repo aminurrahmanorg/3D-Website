@@ -2,8 +2,6 @@
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { Header } from "./Header";
-import { Header as HomeHeader } from "@/components/layout/Header";
-import { MobileBottomNav } from "./MobileBottomNav";
 
 const Footer = dynamic(() => import("./Footer").then((m) => m.Footer));
 const WhatsAppFloatingButton = dynamic(() => import("@/components/main/WhatsAppFloatingButton").then((m) => m.WhatsAppFloatingButton));
@@ -17,14 +15,23 @@ export function Layout({ children }: LayoutProps) {
   const isAdmin =
     pathname?.startsWith("/admin") || pathname?.startsWith("/login");
   const isHome = pathname === "/";
+  const isGallery = pathname === "/gallery";
+  const hasFullBleedHero = ["/", "/menu", "/about", "/contact", "/gallery"].includes(
+    pathname ?? "",
+  );
 
   return (
     <div className={`min-h-screen flex flex-col ${isAdmin ? "" : "storefront-theme"}`}>
-      {!isAdmin && (isHome ? <HomeHeader /> : <Header />)}
-      <main className="flex-1">{children}</main>
-      {!isAdmin && <WhatsAppFloatingButton />}
-      {!isAdmin && <Footer />}
-      {!isAdmin && !isHome && <MobileBottomNav />}
+      {!isAdmin && <Header />}
+      <main
+        className={`flex-1 ${
+          !isAdmin && !hasFullBleedHero ? "pt-16 lg:pt-[76px]" : ""
+        }`}
+      >
+        {children}
+      </main>
+      {!isAdmin && !isGallery && <WhatsAppFloatingButton />}
+      {!isAdmin && !isGallery && <Footer />}
     </div>
   );
 }

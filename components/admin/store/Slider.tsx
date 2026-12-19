@@ -34,6 +34,7 @@ import {
   SliderSlide,
   useCreateSlide,
   useDeleteSlide,
+  useProducts,
   useSliderSlides,
   useUpdateSlide,
 } from "@/hooks/useShopData";
@@ -58,6 +59,11 @@ function getBackgroundColorPickerValue(background: string) {
 
 export default function AdminSlider() {
   const { data: slides = [], isLoading, error } = useSliderSlides(false); // Get all slides including inactive
+  const {
+    data: catalogProducts = [],
+    isLoading: productsLoading,
+    error: productsError,
+  } = useProducts();
   const createSlide = useCreateSlide();
   const updateSlide = useUpdateSlide();
   const deleteSlide = useDeleteSlide();
@@ -72,6 +78,7 @@ export default function AdminSlider() {
   const [formData, setFormData] = useState({
     image: "",
     food_image: null as string | null,
+    product_id: null as string | null,
     floating_images: [] as string[],
     heading: "",
     subtitle: "",
@@ -101,6 +108,7 @@ export default function AdminSlider() {
     setFormData({
       image: slide.image || "",
       food_image: slide.food_image || null,
+      product_id: slide.product_id || null,
       floating_images: slide.floating_images || [],
       heading: slide.heading || "",
       subtitle: slide.subtitle || "",
@@ -152,6 +160,14 @@ export default function AdminSlider() {
       return;
     }
     if (
+      formData.is_active &&
+      !formData.product_id &&
+      (!editingSlide || editingSlide.product_id)
+    ) {
+      toast.error("Link an active hero dish to a catalog product so it appears in the menu.");
+      return;
+    }
+    if (
       formData.floating_images.some(
         (image) => !hasSupportedHeroImageFormat(image),
       )
@@ -182,6 +198,7 @@ export default function AdminSlider() {
     setFormData({
       image: "",
       food_image: null,
+      product_id: null,
       floating_images: [],
       heading: "",
       subtitle: "",
@@ -388,6 +405,55 @@ export default function AdminSlider() {
                         placeholder="A short description for this hero story"
                       />
                     </div>
+                    <div className="space-y-1.5 rounded-xl border border-brand-forest/10 bg-brand-cream/30 p-3">
+                      <label
+                        htmlFor="slide-product-id"
+                        className="text-xs font-semibold text-brand-forest"
+                      >
+                        Menu catalog product
+                      </label>
+                      <p className="text-[11px] leading-4 text-brand-muted">
+                        Link this hero dish to an existing product. The Menu
+                        uses its catalog image, price, stock, and order details.
+                      </p>
+                      <select
+                        id="slide-product-id"
+                        value={formData.product_id || ""}
+                        onChange={(event) =>
+                          setFormData({
+                            ...formData,
+                            product_id: event.target.value || null,
+                          })
+                        }
+                        className="input-shop h-11"
+                        disabled={productsLoading || Boolean(productsError)}
+                      >
+                        <option value="">
+                          {productsLoading
+                            ? "Loading catalog products..."
+                            : "Select a catalog product"}
+                        </option>
+                        {catalogProducts.map((product) => (
+                          <option key={product.id} value={product.id}>
+                            {product.name}
+                            {product.sku ? ` — ${product.sku}` : ""}
+                          </option>
+                        ))}
+                      </select>
+                      {productsError ? (
+                        <p role="alert" className="text-[11px] text-destructive">
+                          Could not load catalog products:{" "}
+                          {productsError instanceof Error
+                            ? productsError.message
+                            : "Unknown error"}
+                        </p>
+                      ) : catalogProducts.length === 0 && !productsLoading ? (
+                        <p className="text-[11px] text-brand-muted">
+                          Create a catalog product before linking this active
+                          hero dish.
+                        </p>
+                      ) : null}
+                    </div>
                   </section>
 
                   <section className="space-y-4 rounded-2xl border border-brand-forest/[0.08] bg-brand-cream/35 p-4">
@@ -398,6 +464,7 @@ export default function AdminSlider() {
                       <p className="mt-1 text-[11px] text-brand-muted">
                         Add transparent sushi or ingredient cutouts only. Each
                         image moves independently around the centered plate.
+                        Select multiple files to upload up to 20 at once.
                       </p>
                     </div>
                     <div>
@@ -408,7 +475,7 @@ export default function AdminSlider() {
                           setFormData({ ...formData, floating_images })
                         }
                         folder="slider/floating"
-                        maxImages={5}
+                        maxImages={20}
                       />
                     </div>
                   </section>

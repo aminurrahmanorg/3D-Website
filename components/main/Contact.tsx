@@ -133,7 +133,13 @@ export default function ContactPage() {
 
   return (
     <div className="min-h-screen bg-brand-cream text-brand-forest pb-20">
-      <section className="relative isolate overflow-hidden bg-brand-forest-deep pt-28 pb-20 text-white sm:pt-32 sm:pb-24">
+      <section
+        className="relative isolate overflow-hidden bg-brand-forest-deep pt-28 pb-20 text-white sm:pt-32 sm:pb-24"
+        style={{
+          background:
+            "radial-gradient(ellipse at 78% 35%, rgba(140,25,41,0.34), transparent 52%), linear-gradient(135deg, #22040c 0%, #5b0d1b 48%, #1b050b 100%)",
+        }}
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -left-36 -top-32 h-[32rem] w-[32rem] rounded-full border border-brand-gold/15"
@@ -203,7 +209,7 @@ export default function ContactPage() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="relative z-10 -mt-8 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(16,44,36,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
+          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(43,7,16,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-forest text-brand-gold transition-transform duration-300 group-hover:scale-105">
               <Phone className="h-5 w-5" />
             </div>
@@ -219,7 +225,7 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(16,44,36,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
+          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(43,7,16,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-forest text-brand-gold transition-transform duration-300 group-hover:scale-105">
               <Mail className="h-5 w-5" />
             </div>
@@ -235,7 +241,7 @@ export default function ContactPage() {
             </a>
           </div>
 
-          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(16,44,36,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
+          <div className="group rounded-2xl border border-brand-forest/10 bg-white p-5 shadow-[0_16px_40px_rgba(43,7,16,0.08)] transition-all duration-300 hover:-translate-y-1 hover:border-brand-gold/50 sm:p-6">
             <div className="mb-4 flex h-11 w-11 items-center justify-center rounded-xl bg-brand-forest text-brand-gold transition-transform duration-300 group-hover:scale-105">
               <Clock className="h-5 w-5" />
             </div>
@@ -252,7 +258,7 @@ export default function ContactPage() {
         {/* Main 2-Column Section: Form + Location Map */}
         <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
           {/* Left: Send a Message / Reservation Form */}
-          <div className="relative overflow-hidden rounded-3xl border border-brand-forest/10 bg-white p-6 shadow-[0_18px_50px_rgba(16,44,36,0.07)] sm:p-8 lg:col-span-7 lg:p-10">
+          <div className="relative overflow-hidden rounded-3xl border border-brand-forest/10 bg-white p-6 shadow-[0_18px_50px_rgba(43,7,16,0.07)] sm:p-8 lg:col-span-7 lg:p-10">
             <div
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-brand-gold/10 blur-3xl"
@@ -380,7 +386,7 @@ export default function ContactPage() {
           </div>
 
           {/* Right: Cafe Map & Address Card */}
-          <div className="flex flex-col overflow-hidden rounded-3xl border border-brand-forest/10 bg-white shadow-[0_18px_50px_rgba(16,44,36,0.07)] lg:col-span-5">
+          <div className="flex flex-col overflow-hidden rounded-3xl border border-brand-forest/10 bg-white shadow-[0_18px_50px_rgba(43,7,16,0.07)] lg:col-span-5">
             <div className="flex items-center gap-3 p-6 pb-4 sm:p-7 sm:pb-5">
               <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-forest text-brand-gold">
                 <MapPin className="h-5 w-5" />
@@ -398,12 +404,12 @@ export default function ContactPage() {
             <div className="relative h-[260px] w-full bg-brand-cream-soft sm:h-[320px]">
               <div
                 aria-hidden="true"
-                className="absolute inset-0 overflow-hidden bg-[#e9eee5]"
+                className="absolute inset-0 overflow-hidden bg-[#f4ede2]"
               >
-                <div className="absolute -left-10 top-8 h-40 w-64 rotate-12 rounded-[35%] bg-emerald-100/70" />
-                <div className="absolute right-8 top-[-35px] h-44 w-40 rounded-[45%] bg-emerald-100/60" />
-                <div className="absolute -left-8 top-[44%] h-7 w-[115%] rotate-[-8deg] rounded-full border-y-2 border-[#d1d9cb] bg-white/90 shadow-sm" />
-                <div className="absolute left-[30%] top-[-20%] h-[140%] w-6 rotate-[18deg] rounded-full border-x-2 border-[#d1d9cb] bg-white/90" />
+                <div className="absolute -left-10 top-8 h-40 w-64 rotate-12 rounded-[35%] bg-brand-gold/15" />
+                <div className="absolute right-8 top-[-35px] h-44 w-40 rounded-[45%] bg-brand-gold/10" />
+                <div className="absolute -left-8 top-[44%] h-7 w-[115%] rotate-[-8deg] rounded-full border-y-2 border-[#e3d7c6] bg-white/90 shadow-sm" />
+                <div className="absolute left-[30%] top-[-20%] h-[140%] w-6 rotate-[18deg] rounded-full border-x-2 border-[#e3d7c6] bg-white/90" />
                 <div className="absolute left-[52%] top-[44%] flex h-12 w-12 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border-4 border-white bg-brand-gold text-brand-forest shadow-xl">
                   <MapPin className="h-5 w-5" />
                 </div>

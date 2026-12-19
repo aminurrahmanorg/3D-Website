@@ -23,7 +23,7 @@ export function PromoOffers() {
       subtitle: "Banana Chips",
       link: "/shop",
       image: "/placeholder.svg",
-      bgcolor: "#e3ebe3",
+      bgcolor: "#f4ede2",
     },
     {
       badge: "Weekend Discount",
@@ -36,7 +36,7 @@ export function PromoOffers() {
   ];
 
   // Colors array for the cards (used as fallback when image is missing)
-  const bgColors = ["#f0dca8", "#e3ebe3", "#f4f1e7"];
+  const bgColors = ["#f4d7a1", "#f4ede2", "#fbf8ef"];
 
   if (isLoading) {
     return (
@@ -84,7 +84,7 @@ export function PromoOffers() {
           {cards.map((card, idx) => (
             <div
               key={idx}
-              className="relative rounded-xl overflow-hidden min-h-[260px] shadow-sm transition-transform duration-300 hover:shadow-md hover:-translate-y-0.5 group bg-slate-100 flex flex-col justify-between"
+              className="relative rounded-xl overflow-hidden min-h-[260px] shadow-sm transition-transform duration-300 hover:shadow-md hover:-translate-y-0.5 group bg-brand-cream-soft flex flex-col justify-between"
             >
               {/* Full background product image */}
               {card.image && (

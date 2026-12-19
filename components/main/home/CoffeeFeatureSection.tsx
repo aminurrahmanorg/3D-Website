@@ -180,7 +180,7 @@ export function CoffeeFeatureSection() {
           </div>
 
           <div className="relative lg:col-span-7">
-            <div className="relative aspect-[1.14] overflow-hidden rounded-[1.75rem] border border-brand-gold/35 bg-brand-cream-soft shadow-[0_28px_70px_rgba(16,44,36,0.18)] sm:aspect-[1.3]">
+            <div className="relative aspect-[1.14] overflow-hidden rounded-[1.75rem] border border-brand-gold/35 bg-brand-cream-soft shadow-[0_28px_70px_rgba(43,7,16,0.18)] sm:aspect-[1.3]">
               <img
                 key={activeTab.id}
                 src={activeTab.image}
@@ -206,7 +206,7 @@ export function CoffeeFeatureSection() {
 
             {activeReview && (
               <div
-                className="relative z-10 ml-auto mt-[-1.25rem] min-h-[250px] w-[min(92%,360px)] rounded-2xl border border-brand-gold/25 bg-brand-forest p-5 text-white shadow-[0_20px_50px_rgba(8,27,23,0.28)] sm:absolute sm:-bottom-7 sm:right-[-1rem] sm:mt-0 sm:min-h-[270px] sm:w-[340px] sm:p-6"
+                className="relative z-10 ml-auto mt-[-1.25rem] min-h-[250px] w-[min(92%,360px)] rounded-2xl border border-brand-gold/25 bg-brand-forest p-5 text-white shadow-[0_20px_50px_rgba(27,5,11,0.28)] sm:absolute sm:-bottom-7 sm:right-[-1rem] sm:mt-0 sm:min-h-[270px] sm:w-[340px] sm:p-6"
                 onMouseEnter={() => setIsReviewPaused(true)}
                 onMouseLeave={() => setIsReviewPaused(false)}
               >

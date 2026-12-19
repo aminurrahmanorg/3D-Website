@@ -29,6 +29,7 @@ import {
   useTemplateSections,
   useUpdateSection,
 } from "@/hooks/useHomePageTemplates";
+import { useProducts } from "@/hooks/useShopData";
 import {
   ChevronDown,
   ChevronUp,
@@ -62,6 +63,12 @@ function getStoryImages(section: HomepageSection) {
     : [];
 }
 
+function getStoryProductId(section: HomepageSection) {
+  return section.product_source === "product"
+    ? section.product_source_value || ""
+    : "";
+}
+
 function getTableProducts(section: HomepageSection) {
   const products = section.settings_json?.table_products;
   return Array.isArray(products)
@@ -76,6 +83,11 @@ function getColorPickerValue(value: string, fallback: string) {
 export default function AdminHomepage() {
   const { data: activeTemplate, isLoading: templateLoading } =
     useActiveTemplate();
+  const {
+    data: catalogProducts = [],
+    isLoading: productsLoading,
+    error: productsError,
+  } = useProducts();
   const { data: templateSections = [], isLoading: sectionsLoading } =
     useTemplateSections(activeTemplate?.id);
   const sections = templateSections.filter(
@@ -97,6 +109,18 @@ export default function AdminHomepage() {
     Record<string, Partial<HomepageSection>>
   >({});
   const [deleteSectionId, setDeleteSectionId] = useState<string | null>(null);
+  const initialGalleryUrls = useMemo(() => {
+    const target =
+      sections.find((s) => Array.isArray(s.settings_json?.booking_gallery)) ||
+      sections.find((s) => s.section_type === "featured_products") ||
+      sections.find((s) => s.section_type === "hero_slider");
+    const raw = target?.settings_json?.booking_gallery;
+    if (!Array.isArray(raw)) return [];
+    return raw
+      .map((item: { image?: string }) => item?.image)
+      .filter((url): url is string => typeof url === "string" && url.length > 0);
+  }, [sections]);
+  const [galleryUrls, setGalleryUrls] = useState<string[]>(initialGalleryUrls);
   const [tableSceneEdits, setTableSceneEdits] = useState<
     Partial<HomepageSection>
   >({});
@@ -164,6 +188,17 @@ export default function AdminHomepage() {
           ...(prev[id]?.settings_json ?? story.settings_json ?? {}),
           [key]: value,
         },
+      },
+    }));
+  };
+
+  const updateStoryProduct = (id: string, productId: string) => {
+    setStoryEdits((prev) => ({
+      ...prev,
+      [id]: {
+        ...prev[id],
+        product_source: productId ? "product" : null,
+        product_source_value: productId || null,
       },
     }));
   };
@@ -309,6 +344,17 @@ export default function AdminHomepage() {
 
   const handleSave = async () => {
     for (const section of localStories) {
+      const original = sections.find((item) => item.id === section.id);
+      if (
+        section.enabled &&
+        (!original || !original.enabled) &&
+        !getStoryProductId(section)
+      ) {
+        toast.error(
+          `Link "${section.title}" to a catalog product before showing it on the homepage.`,
+        );
+        return;
+      }
       if (!section.enabled) continue;
       const foodImage = getStorySetting(section, "food_image");
       if (!hasSupportedHeroImageFormat(foodImage)) {
@@ -347,6 +393,8 @@ export default function AdminHomepage() {
         original &&
         (original.title !== s.title ||
           original.subtitle !== s.subtitle ||
+          original.product_source !== s.product_source ||
+          original.product_source_value !== s.product_source_value ||
           JSON.stringify(original.settings_json) !== JSON.stringify(s.settings_json))
       ) {
         try {
@@ -354,6 +402,8 @@ export default function AdminHomepage() {
             id: s.id,
             title: s.title,
             subtitle: s.subtitle,
+            product_source: s.product_source,
+            product_source_value: s.product_source_value,
             settings_json: s.settings_json,
           });
         } catch {
@@ -559,6 +609,52 @@ export default function AdminHomepage() {
                     </div>
 
                     <div className="mt-4 grid gap-4 border-t pt-4 lg:grid-cols-2">
+                        <div className="space-y-2 rounded-lg border p-3 lg:col-span-2">
+                          <label
+                            htmlFor={`story-product-${section.id}`}
+                            className="text-xs font-semibold"
+                          >
+                            Link to menu product
+                          </label>
+                          <p className="text-[11px] text-muted-foreground">
+                            Choose an existing catalog item. Its current price,
+                            stock, and order details are used on the Menu page.
+                          </p>
+                          <select
+                            id={`story-product-${section.id}`}
+                            value={getStoryProductId(section)}
+                            onChange={(event) =>
+                              updateStoryProduct(section.id, event.target.value)
+                            }
+                            disabled={productsLoading || Boolean(productsError)}
+                            className="input-shop h-10"
+                          >
+                            <option value="">
+                              {productsLoading
+                                ? "Loading catalog products..."
+                                : "Not linked to a menu product"}
+                            </option>
+                            {catalogProducts.map((product) => (
+                              <option key={product.id} value={product.id}>
+                                {product.name}
+                                {product.sku ? ` — ${product.sku}` : ""}
+                              </option>
+                            ))}
+                          </select>
+                          {productsError ? (
+                            <p role="alert" className="text-[11px] text-destructive">
+                              Could not load catalog products:{" "}
+                              {productsError instanceof Error
+                                ? productsError.message
+                                : "Unknown error"}
+                            </p>
+                          ) : catalogProducts.length === 0 && !productsLoading ? (
+                            <p className="text-[11px] text-muted-foreground">
+                              Create a catalog product before linking this dish.
+                            </p>
+                          ) : null}
+                        </div>
+
                         <div className="space-y-2 rounded-lg border p-3">
                           <div>
                             <label className="text-xs font-semibold">
@@ -586,6 +682,9 @@ export default function AdminHomepage() {
                           <label className="text-xs font-semibold">
                             Floating ingredients
                           </label>
+                          <p className="text-[11px] text-muted-foreground">
+                            Add up to 20 transparent PNG or WebP cutouts.
+                          </p>
                           <MultiImageUpload
                             values={getStoryImages(section)}
                             onChange={(images) =>
@@ -596,7 +695,7 @@ export default function AdminHomepage() {
                               )
                             }
                             folder="homepage/dish-floating"
-                            maxImages={5}
+                            maxImages={20}
                             transparentOnly
                           />
                         </div>
@@ -911,6 +1010,64 @@ export default function AdminHomepage() {
           </CardContent>
         )}
       </Card>
+
+      <Card>
+        <CardHeader className="flex flex-row flex-wrap items-center justify-between gap-3">
+          <div>
+            <CardTitle className="text-lg">3D Gallery Images</CardTitle>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Upload and manage images shown in the 3D Gallery carousel on the homepage.
+            </p>
+          </div>
+          <Button
+            size="sm"
+            className="gap-2"
+            disabled={updateSection.isPending || sections.length === 0}
+            onClick={async () => {
+              const targetSection =
+                sections.find((s) => Array.isArray(s.settings_json?.booking_gallery)) ||
+                sections.find((s) => s.section_type === "featured_products") ||
+                sections.find((s) => s.section_type === "hero_slider") ||
+                sections[0];
+              if (!targetSection) {
+                toast.error("Please add at least one homepage section first.");
+                return;
+              }
+              try {
+                const galleryPayload = galleryUrls.map((url, idx) => ({
+                  id: `gallery-${idx}-${Date.now()}`,
+                  image: url,
+                  alt: `Gallery image ${idx + 1}`,
+                  is_active: true,
+                  sort_order: idx,
+                }));
+                await updateSection.mutateAsync({
+                  id: targetSection.id,
+                  settings_json: {
+                    ...(targetSection.settings_json || {}),
+                    booking_gallery: galleryPayload,
+                  },
+                });
+                toast.success("Gallery images saved!");
+              } catch {
+                toast.error("Failed to save gallery images.");
+              }
+            }}
+          >
+            <Save className="h-4 w-4" />
+            {updateSection.isPending ? "Saving..." : "Save Gallery"}
+          </Button>
+        </CardHeader>
+        <CardContent>
+          <MultiImageUpload
+            values={galleryUrls}
+            onChange={setGalleryUrls}
+            folder="gallery"
+            maxImages={500}
+          />
+        </CardContent>
+      </Card>
+
       <AlertDialog
         open={Boolean(deleteSectionId)}
         onOpenChange={(open) => {

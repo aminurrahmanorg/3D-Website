@@ -133,7 +133,7 @@ export default function AdminLoginPage() {
 
   return (
     <main className="min-h-screen bg-brand-cream p-3 sm:p-5 lg:p-8">
-      <div className="mx-auto grid min-h-[calc(100vh-1.5rem)] max-w-6xl overflow-hidden rounded-3xl border border-brand-forest/10 bg-white shadow-[0_24px_80px_rgba(16,44,36,0.12)] sm:min-h-[calc(100vh-2.5rem)] md:grid-cols-[1.05fr_0.95fr]">
+      <div className="mx-auto grid min-h-[calc(100vh-1.5rem)] max-w-6xl overflow-hidden rounded-3xl border border-brand-forest/10 bg-white shadow-[0_24px_80px_rgba(43,7,16,0.12)] sm:min-h-[calc(100vh-2.5rem)] md:grid-cols-[1.05fr_0.95fr]">
         <aside className="relative hidden overflow-hidden bg-brand-forest md:flex">
           <div
             aria-hidden="true"

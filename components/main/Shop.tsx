@@ -65,7 +65,7 @@ export default function ShopPage() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState<boolean>(false);
 
   // Layout & Pagination States
-  const [gridCols, setGridCols] = useState<"2" | "3" | "4" | "list">("4");
+  const [gridCols, setGridCols] = useState<"2" | "3" | "4" | "5" | "list">("5");
   const [currentPage, setCurrentPage] = useState<number>(1);
   const itemsPerPage = 32;
 
@@ -204,7 +204,7 @@ export default function ShopPage() {
               {/* Feature Trust Badges */}
               <div className="hidden sm:flex flex-wrap items-center gap-3 shrink-0">
                 <div className="flex items-center gap-1.5 text-xs text-brand-forest bg-brand-cream px-3.5 py-1.5 rounded-full border border-brand-forest/10 shadow-xs">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                  <ShieldCheck className="h-3.5 w-3.5 text-brand-gold-dark" />
                   <span>{t("shop.roastedDaily")}</span>
                 </div>
                 <div className="flex items-center gap-1.5 text-xs text-brand-forest bg-brand-cream px-3.5 py-1.5 rounded-full border border-brand-forest/10 shadow-xs">
@@ -421,6 +421,21 @@ export default function ShopPage() {
                       }`}
                     >
                       <Grid3X3 className="h-4 w-4" />
+                    </button>
+                    <button
+                      onClick={() => setGridCols("5")}
+                      title={t("shop.fiveColumns")}
+                      aria-label={t("shop.fiveColumns")}
+                      aria-pressed={gridCols === "5"}
+                      className={`p-1.5 rounded-lg transition-colors ${
+                        gridCols === "5"
+                          ? "bg-background text-accent shadow-xs font-bold"
+                          : "text-muted-foreground hover:text-foreground"
+                      }`}
+                    >
+                      <span className="flex h-4 w-4 items-center justify-center text-xs font-bold">
+                        5
+                      </span>
                     </button>
                   </div>
 

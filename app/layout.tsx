@@ -28,8 +28,8 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://ashmatech.vercel.ap
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#faf9f7" },
-    { media: "(prefers-color-scheme: dark)", color: "#1a1a2e" },
+    { media: "(prefers-color-scheme: light)", color: "#fbf8ef" },
+    { media: "(prefers-color-scheme: dark)", color: "#1b050b" },
   ],
   width: "device-width",
   initialScale: 1,
@@ -175,14 +175,14 @@ function getContrastForeground(hex: string): string {
 }
 
 const defaultSettings = {
-  theme_accent_color: "#dfbd78",
-  brand_primary: "#102c24",
-  brand_secondary: "#f4f1e7",
-  brand_accent: "#dfbd78",
+  theme_accent_color: "#e6bd77",
+  brand_primary: "#2b0710",
+  brand_secondary: "#f4ede2",
+  brand_accent: "#e6bd77",
   brand_background: "#fbf8ef",
-  brand_foreground: "#102c24",
-  brand_muted: "#65756a",
-  brand_border: "#e7dfcd",
+  brand_foreground: "#2b0710",
+  brand_muted: "#6e565a",
+  brand_border: "#e6dace",
   brand_card: "#ffffff",
   brand_radius: "0.5",
 };

@@ -24,7 +24,7 @@ export default function OrderSuccessPage() {
 
   return (
     <div className="min-h-[85vh] bg-brand-cream text-brand-forest pt-28 pb-20 px-4 flex items-center justify-center">
-      <div className="max-w-md w-full bg-white rounded-3xl border border-brand-forest/10 shadow-[0_20px_50px_rgba(16,44,36,0.08)] p-8 sm:p-10 text-center space-y-6">
+      <div className="max-w-md w-full bg-white rounded-3xl border border-brand-forest/10 shadow-[0_20px_50px_rgba(43,7,16,0.08)] p-8 sm:p-10 text-center space-y-6">
         <div className="w-16 h-16 mx-auto rounded-2xl bg-brand-forest text-brand-gold flex items-center justify-center shadow-md">
           <CheckCircle2 className="h-9 w-9" />
         </div>

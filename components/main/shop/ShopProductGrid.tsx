@@ -10,7 +10,7 @@ interface ShopProductGridProps {
   currentPage: number;
   itemsPerPage: number;
   totalPages: number;
-  gridCols: "2" | "3" | "4" | "list";
+  gridCols: "2" | "3" | "4" | "5" | "list";
   setCurrentPage: (page: number | ((prev: number) => number)) => void;
   handleClearAllFilters: () => void;
 }
@@ -70,7 +70,9 @@ export function ShopProductGrid({
                     ? "grid-cols-2"
                     : gridCols === "4"
                     ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4"
-                    : "grid-cols-2 sm:grid-cols-3"
+                    : gridCols === "5"
+                      ? "grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5"
+                      : "grid-cols-2 sm:grid-cols-3"
                 }`
           }
         >

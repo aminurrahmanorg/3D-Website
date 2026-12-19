@@ -29,6 +29,7 @@ export function RevealSection({
           "[data-story-watermark]",
         );
         const visual = story.querySelector<HTMLElement>("[data-story-visual]");
+        const glow = story.querySelector<HTMLElement>("[data-story-glow]");
         const image = story.querySelector<HTMLElement>("[data-story-image]");
         const floats = Array.from(
           story.querySelectorAll<HTMLElement>("[data-hero-float]"),
@@ -89,6 +90,20 @@ export function RevealSection({
           );
         }
 
+        if (glow) {
+          timeline.fromTo(
+            glow,
+            { autoAlpha: 0, scale: 0.82 },
+            {
+              autoAlpha: 0.78,
+              scale: 1.08,
+              duration: 0.9,
+              ease: "power2.out",
+            },
+            0.12,
+          );
+        }
+
         if (image) {
           timeline.fromTo(
             image,
@@ -111,15 +126,26 @@ export function RevealSection({
         }
 
         floats.forEach((element, index) => {
-          const floatDirection = index % 2 === 0 ? -1 : 1;
+          const entrySide = element.dataset.entrySide;
+          const sideJitter = index % 2 === 0 ? -1 : 1;
           timeline.fromTo(
             element,
             {
               autoAlpha: 0,
-              x: directionMultiplier * floatDirection * (36 + index * 6),
-              y: 42,
+              x: () => {
+                const travel = (visual?.clientWidth ?? story.clientWidth) * 0.58;
+                if (entrySide === "left") return -travel;
+                if (entrySide === "right") return travel;
+                return sideJitter * travel * 0.14;
+              },
+              y: () => {
+                const travel = (visual?.clientHeight ?? story.clientHeight) * 0.58;
+                if (entrySide === "top") return -travel;
+                if (entrySide === "bottom") return travel;
+                return sideJitter * travel * 0.14;
+              },
               scale: 0.68,
-              rotationZ: directionMultiplier * floatDirection * 12,
+              rotationZ: sideJitter * 14,
             },
             {
               autoAlpha: 1,

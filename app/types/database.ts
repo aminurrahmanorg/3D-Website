@@ -1185,6 +1185,7 @@ export type Database = {
           id: string;
           image: string;
           is_active: boolean | null;
+          product_id: string | null;
           secondary_cta_link: string;
           secondary_cta_text: string;
           sort_order: number;
@@ -1207,6 +1208,7 @@ export type Database = {
           id?: string;
           image: string;
           is_active?: boolean | null;
+          product_id?: string | null;
           secondary_cta_link?: string;
           secondary_cta_text?: string;
           sort_order?: number;
@@ -1229,6 +1231,7 @@ export type Database = {
           id?: string;
           image?: string;
           is_active?: boolean | null;
+          product_id?: string | null;
           secondary_cta_link?: string;
           secondary_cta_text?: string;
           sort_order?: number;
@@ -1239,7 +1242,15 @@ export type Database = {
           text?: string;
           updated_at?: string;
         };
-        Relationships: [];
+        Relationships: [
+          {
+            foreignKeyName: "slider_slides_product_id_fkey";
+            columns: ["product_id"];
+            isOneToOne: false;
+            referencedRelation: "products";
+            referencedColumns: ["id"];
+          },
+        ];
       };
       store_settings: {
         Row: {
